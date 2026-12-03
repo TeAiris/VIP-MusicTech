@@ -73,11 +73,19 @@ namespace VIP.MusicTech.AreaPopups
             SetPlayerInside(false);
         }
 
-        public void Configure(StudioAreaId id, string title, string hint, Vector3 localColliderSize)
+        public void Configure(
+            StudioAreaId id,
+            string title,
+            string hint,
+            Vector3 localColliderSize,
+            bool enableProximity = false,
+            float radius = 1.8f)
         {
             areaId = id;
             areaTitle = title;
             areaHint = hint;
+            useProximityFallback = enableProximity;
+            proximityRadius = Mathf.Max(0.25f, radius);
             var box = GetComponent<BoxCollider>();
             if (box == null) box = gameObject.AddComponent<BoxCollider>();
             box.isTrigger = true;

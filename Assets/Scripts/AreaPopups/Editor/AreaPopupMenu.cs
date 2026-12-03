@@ -13,6 +13,26 @@ namespace VIP.MusicTech.AreaPopups.Editor
     {
         private const string ScenePath = "Assets/Scenes/StudioHub.unity";
 
+        [MenuItem("Tools/Music Studio/Add Studio Area Popups To Current Scene")]
+        private static void AddStudioAreaPopupsToCurrentScene()
+        {
+            var existing = Object.FindFirstObjectByType<StudioScenePopupBootstrap>();
+            if (existing != null)
+            {
+                existing.Build();
+                Selection.activeGameObject = existing.gameObject;
+                EditorGUIUtility.PingObject(existing.gameObject);
+                return;
+            }
+
+            var root = new GameObject("Studio Area Popups");
+            Undo.RegisterCreatedObjectUndo(root, "Add Studio Area Popups");
+            var bootstrap = Undo.AddComponent<StudioScenePopupBootstrap>(root);
+            bootstrap.Build();
+            Selection.activeGameObject = root;
+            EditorGUIUtility.PingObject(root);
+        }
+
         [MenuItem("Tools/Music Studio/Create Area Popup Demo")]
         [MenuItem("GameObject/Music Studio/Area Popup Demo", false, 12)]
         private static void CreateAreaPopupDemo(MenuCommand command)

@@ -54,16 +54,18 @@ public sealed class StudioFlyCamera : MonoBehaviour
             SyncAngles();
         }
 
-        if (!looking)
-            return;
+        if (looking)
+        {
+            Vector2 delta = mouse.delta.ReadValue() * lookSensitivity;
+            yaw += delta.x;
+            pitch = Mathf.Clamp(pitch - delta.y, -85f, 85f);
+            transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
+        }
 
-        Vector2 delta = mouse.delta.ReadValue() * lookSensitivity;
-        yaw += delta.x;
-        pitch = Mathf.Clamp(pitch - delta.y, -85f, 85f);
-        transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
-
-        float right = (keyboard.dKey.isPressed ? 1f : 0f) - (keyboard.aKey.isPressed ? 1f : 0f);
-        float forward = (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f);
+        float right = ((keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) ? 1f : 0f)
+            - ((keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) ? 1f : 0f);
+        float forward = ((keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) ? 1f : 0f)
+            - ((keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) ? 1f : 0f);
         float up = (keyboard.eKey.isPressed ? 1f : 0f) - (keyboard.qKey.isPressed ? 1f : 0f);
         Vector3 direction = transform.right * right + transform.forward * forward + Vector3.up * up;
         float speed = moveSpeed * (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed
